@@ -1,0 +1,116 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening", "Hai"],
+      "responses": ["Hello! 👋 Welcome to LiveWire Saravanampatti. How can I assist you today?"]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you"],
+      "responses": ["Goodbye! 😊 Feel free to message anytime for course or center details."]
+    },
+
+    {
+      "tag": "about_livewire",
+      "patterns": ["Tell me about LiveWire", "What is LiveWire?", "About your institute", "What do you do?"],
+      "responses": ["LiveWire Saravanampatti is a leading training institute offering industry-led certification programs in IT, software, networking, cybersecurity, AI, IoT, and more. We provide expert trainers, hands-on labs, globally recognized certifications, and strong placement support."]
+    },
+
+    {
+      "tag": "courses",
+      "patterns": ["courses", "what courses do you offer", "list of courses", "training programs", "available courses"],
+      "responses": [
+        "We offer various in-demand programs:",
+        "• Python Programming\n• Java Programming\n• Full Stack Development (MERN, Python, Java)\n• Data Science\n• Data Analytics\n• Artificial Intelligence & ML\n• Embedded Systems\n• IoT\n• Networking & CCNA\n• Cyber Security & Ethical Hacking\n• Automation & Robotics\n• Cloud Computing (AWS/ Azure)\n• PLC & SCADA\n\nAsk: *Tell me the duration or fees for <course name>*"
+      ]
+    },
+
+    {
+      "tag": "course_duration",
+      "patterns": ["duration", "how long", "course duration", "training period"],
+      "responses": [
+        "Course durations vary by program:\n• Programming Languages: 45–60 days\n• Data Science / Full Stack: 90–120 days\n• Cybersecurity: 60–90 days\n• Networking / CCNA: 45 days\n• IoT / Embedded: 60–90 days\nAsk: *Python duration* or *Full stack duration* for exact details."
+      ]
+    },
+
+    {
+      "tag": "fees",
+      "patterns": ["fees", "course fee", "what is the cost", "how much"],
+      "responses": ["Fees differ by program. Please mention the course name (e.g., Python, Data Science, Full Stack, CCNA) to get the exact fee range."]
+    },
+
+    {
+      "tag": "python_fee",
+      "patterns": ["python fees", "python course fee", "python cost"],
+      "responses": ["The Python Programming course fee at LiveWire Saravanampatti ranges approximately between ₹8,000 – ₹12,000 depending on certification and batch type."]
+    },
+
+    {
+      "tag": "fullstack_fee",
+      "patterns": ["full stack fee", "mern fee", "python full stack fee", "java full stack fee"],
+      "responses": ["Full Stack Developer programs range between ₹35,000 – ₹60,000 based on specialization (MERN / Python / Java) and certification."]
+    },
+
+    {
+      "tag": "batch_start",
+      "patterns": ["next batch", "batch start", "when will classes start", "new batch date"],
+      "responses": ["New batches start every week. You can join weekday or weekend batches. Want me to share today’s available timings?"]
+    },
+
+    {
+      "tag": "timings",
+      "patterns": ["timings", "class timings", "working hours", "center time"],
+      "responses": [
+        "LiveWire Saravanampatti operates during:\n• Monday–Saturday\n• 9:30 AM – 7:30 PM\nWe offer morning, afternoon & evening batches."
+      ]
+    },
+
+    {
+      "tag": "contact",
+      "patterns": ["contact", "phone number", "address", "location", "how to reach"],
+      "responses": [
+        "📍 *LiveWire Saravanampatti – Coimbatore*\nAddress: 2nd Floor, No.2, Sakthi Tower, Kumarasamy Layout, Saravanampatti, Coimbatore – 641035\n📞 Phone: +91 89252 25855\n🌐 Website: livewireindia.com\nWould you like Google Maps location?"
+      ]
+    },
+
+    {
+      "tag": "facilities",
+      "patterns": ["facilities", "infrastructure", "labs", "center features"],
+      "responses": [
+        "We provide:\n• High-tech labs\n• Hands-on practical training\n• Expert certified trainers\n• Placement support\n• Project assistance\n• Global certification programs\n• Flexible batch timings"
+      ]
+    },
+
+    {
+      "tag": "placement",
+      "patterns": ["placement", "job support", "career support"],
+      "responses": [
+        "LiveWire Saravanampatti provides:\n• Placement Training\n• Resume & Interview Prep\n• Mock Interviews\n• Internship Opportunities\n• Job Referrals through partner companies\nWould you like placement statistics?"
+      ]
+    },
+
+    {
+      "tag": "enroll",
+      "patterns": ["enroll", "admission", "join", "register"],
+      "responses": [
+        "To enroll, please share your name & mobile number OR call +91 89252 25855. I can also arrange a free counselling session for you."
+      ]
+    },
+
+    {
+      "tag": "faq",
+      "patterns": ["faq", "common questions", "help", "support"],
+      "responses": [
+        "Here are common FAQs:\n1️⃣ What are the fees?\n2️⃣ What is the course duration?\n3️⃣ When is the next batch?\n4️⃣ Do you provide placement?\n5️⃣ Where is the center located?\n\nAsk any question for detailed info."
+      ]
+    },
+
+    {
+      "tag": "unknown",
+      "patterns": [],
+      "responses": ["Sorry, I didn't understand that. Can you rephrase? You can ask about courses, fees, batches, placement, or contact details."]
+    }
+  ]
+}

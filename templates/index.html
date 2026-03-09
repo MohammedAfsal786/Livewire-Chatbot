@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LiveWire Saravanampatti — Premium Chatbot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e40af;  /* deep indigo */
+    --accent: #3b82f6;   /* sky blue */
+    --bg: #0f172a;       /* dark background */
+    --glass: rgba(255, 255, 255, 0.05);
+    --user-msg: #3b82f6;
+    --bot-msg: rgba(255, 255, 255, 0.15);
+  }
+
+  * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  body {
+    margin:0;
+    background: var(--bg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+
+  .wrap {
+    width:420px;
+    max-width:95%;
+    border-radius:25px;
+    background: var(--glass);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    border:1px solid rgba(255,255,255,0.1);
+  }
+
+  .head {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    padding:20px;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    border-bottom-left-radius:25px;
+    border-bottom-right-radius:25px;
+  }
+
+  .logo {
+    width:55px;
+    height:55px;
+    background:#fff;
+    color: var(--primary);
+    font-weight:700;
+    font-size:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .title { font-size:18px; font-weight:700; }
+  .sub { font-size:12px; opacity:0.8; }
+
+  .body {
+    flex:1;
+    padding:20px;
+    background: rgba(255,255,255,0.02);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    overflow-y:auto;
+    scrollbar-width: thin;
+  }
+
+  .msg {
+    max-width:80%;
+    padding:14px 18px;
+    border-radius:20px;
+    font-size:14px;
+    line-height:1.5;
+    position: relative;
+    backdrop-filter: blur(8px);
+  }
+
+  .user { align-self:flex-end; background: var(--user-msg); color:#fff; box-shadow:0 6px 15px rgba(0,0,0,0.4); }
+  .bot { align-self:flex-start; background: var(--bot-msg); color:#e5e7eb; border:1px solid rgba(255,255,255,0.1); }
+
+  .msg::after {
+    content:'';
+    position:absolute;
+    width:0;
+    height:0;
+  }
+
+  .footer {
+    display:flex;
+    gap:10px;
+    padding:15px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+  }
+
+  .footer input {
+    flex:1;
+    padding:14px 16px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color:#fff;
+    outline:none;
+    font-size:14px;
+    transition: 0.3s;
+  }
+
+  .footer input:focus { border-color: var(--accent); }
+
+  .footer button {
+    padding:12px 16px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color:#fff;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .footer button:hover { filter: brightness(1.2); }
+  .footer button#micBtn.listening { background: #ef4444; }
+
+  /* Scrollbar customization */
+  .body::-webkit-scrollbar { width:6px; }
+  .body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius:3px; }
+  .body::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">LW</div>
+    <div>
+      <div class="title">LiveWire Premium Assistant</div>
+      <div class="sub">Get instant info about courses, fees, batches & more</div>
+    </div>
+  </div>
+
+  <div class="body" id="chatBody">
+    <div class="msg bot"><strong>BOT:</strong> Welcome! Ask me about courses, fees, batches, placement, or contact details.</div>
+  </div>
+
+  <div class="footer">
+    <input id="userInput" placeholder="Type your message..." />
+    <button onclick="send()">Send</button>
+    <button id="micBtn" title="Speak">🎤</button>
+  </div>
+</div>
+
+<script>
+  function speak(text){ if('speechSynthesis' in window){ const utter=new SpeechSynthesisUtterance(text); utter.lang='en-IN'; window.speechSynthesis.speak(utter); } }
+  function scrollToBottom(){ const chat=document.getElementById('chatBody'); chat.scrollTop=chat.scrollHeight; }
+
+  async function send(){
+    const input=document.getElementById('userInput');
+    const text=input.value.trim(); if(!text) return;
+    const chat=document.getElementById('chatBody');
+
+    const userDiv=document.createElement('div');
+    userDiv.className='msg user';
+    userDiv.innerHTML='<strong>You:</strong> '+text;
+    chat.appendChild(userDiv);
+    scrollToBottom();
+
+    try{
+      const res=await fetch('/get?msg='+encodeURIComponent(text));
+      const reply=await res.text();
+      const botDiv=document.createElement('div');
+      botDiv.className='msg bot';
+      botDiv.innerHTML='<strong>BOT:</strong> '+reply;
+      chat.appendChild(botDiv);
+      scrollToBottom();
+      speak(reply);
+    } catch(e){
+      const errDiv=document.createElement('div');
+      errDiv.className='msg bot';
+      errDiv.innerHTML='<strong>BOT:</strong> Server error.';
+      chat.appendChild(errDiv);
+      scrollToBottom();
+    }
+    input.value='';
+  }
+
+  document.getElementById('userInput').addEventListener('keydown', e=>{ if(e.key==='Enter') send(); });
+
+  const micBtn=document.getElementById('micBtn');
+  let recognizing=false;
+  let recognition;
+  if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    recognition=new SpeechRecognition();
+    recognition.lang='en-IN';
+    recognition.continuous=false;
+    recognition.interimResults=false;
+
+    recognition.onstart=()=>{ recognizing=true; micBtn.classList.add('listening'); };
+    recognition.onend=()=>{ recognizing=false; micBtn.classList.remove('listening'); };
+    recognition.onresult=(event)=>{ const transcript=event.results[0][0].transcript; document.getElementById('userInput').value=transcript; send(); };
+
+    micBtn.addEventListener('click',()=>{ if(recognizing){ recognition.stop(); } else { recognition.start(); } });
+  } else { micBtn.disabled=true; micBtn.title='Speech recognition not supported'; }
+</script>
+</body>
+</html>
